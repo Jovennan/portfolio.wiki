@@ -15,8 +15,9 @@ Bem vindo a wiki do nosso APP Portifilio!
 ### Configurações do SGBD
 * Edite o arquivo config/database.yml:
 * Atualize as informações
-```
-     username: seuUserDB
+
+```  username: seuUserDB
      password: senhaDoUserDB
      host: localhost
      port: 5432
+```
