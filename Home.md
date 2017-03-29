@@ -95,22 +95,23 @@ Migre as Tabelas
 ### RELACIONE OS MODELS
 
 ```
-# app/model/Programmer.rb
-class Programmer < ApplicationRecord
-  has_many :projects
-  has_many :clients, through: :projects
-end
-
-# app/model/client.rb
-class Client < ApplicationRecord
-  has_many :projects
-  has_many :programmers, through: :projects
-end
-
 # app/model/project.rb
 class Project < ApplicationRecord
   belongs_to :programmer
   belongs_to :client
+
+  has_one :schedule
+end
+
+# app/model/schedule.rb
+class Schedule < ApplicationRecord
+  belongs_to :projects
+  has_many :task
+end
+
+# app/model/task.rb
+class Task < ApplicationRecord
+  belongs_to :schedule
 end
 ```
 
