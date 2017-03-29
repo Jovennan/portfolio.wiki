@@ -1,10 +1,17 @@
 Bem vindo a wiki do nosso APP Portifilio!
 
-### RELACIONAMENTOS
+## RELACIONAMENTOS
 
-## CONSTRUINDO UM NOVO APP
+### CONSTRUINDO UM NOVO APP
 
-* Abra o terminal e digite o código abaixo, para criar um novo APP `$ rails new jornal -d postgresql`
+* Abra o terminal e digite o código abaixo, para criar um novo APP 
+
+`$ rails new portfolio -d postgresql`
+
+* Acesse a pasta do APP
+
+`$ cd repositorio`
+
 ### Configurações do SGBD
 * Edite o arquivo config/database.yml:
      * username: unipe
