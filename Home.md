@@ -1,6 +1,8 @@
-Bem vindo a wiki do nosso APP jornal!
+Bem vindo a wiki do nosso APP Portifilio!
 
-### Construindo um novo APP
+### RELACIONAMENTOS
+
+## CONSTRUINDO UM NOVO APP
 
 * Abra o terminal e digite o código abaixo, para criar um novo APP `$ rails new jornal -d postgresql`
 ### Configurações do SGBD
