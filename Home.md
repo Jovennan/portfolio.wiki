@@ -16,8 +16,38 @@ Bem vindo a wiki do nosso APP Portifilio!
 * Edite o arquivo config/database.yml:
 * Atualize as informações
 
-```  username: seuUserDB
+```  
+     username: seuUserDB
      password: senhaDoUserDB
      host: localhost
      port: 5432
 ```
+
+* Salve
+
+* No terminal digite:
+
+`$ rails db:create`
+
+### GERE OS PRIMEIROS MODELS
+
+Gerando o Model Programmer
+
+`$ rails g model Programmer name:string`
+
+Gerando o Model Client
+
+`$ rails g model Client name:string`
+
+Gerando o Model Project
+
+`$ rails g model Project description:string programmer:references client:references`
+
+Migre as Tabelas
+
+`$ rails db:migrate`
+
+Relacione os Models
+
+```
+# app/models
