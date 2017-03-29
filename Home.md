@@ -1,4 +1,4 @@
-Bem vindo a wiki do nosso APP Portifilio!
+Bem vindo a wiki do nosso APP Portfolio!
 
 ## RELACIONAMENTOS
 
