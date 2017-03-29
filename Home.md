@@ -50,4 +50,30 @@ Migre as Tabelas
 Relacione os Models
 
 ```
-# app/models
+# app/models/programmer.rb
+class Programmer < ActiveRecord::Base
+  has_many :projects
+  has_many :clients, through: :projects
+end
+
+# app/model/client.rb
+class Client < ActiveRecord::Base
+  has_many :projects
+  has_many :programmers, through: :projects
+end
+
+# app/model/project.rb
+class Project < ActiveRecord::Base
+  belongs_to :programmer
+  belongs_to :client
+end
+```
+
+Acesse o console:
+
+```
+rails console
+programmer = Programmer.create(name: 'Juquinha')
+client = Client.create(name: 'Armazém Paraíba')
+programmer.projects.create(client: client, description: 'Chega Já - Sistema de entregas')
+```
