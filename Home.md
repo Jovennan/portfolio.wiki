@@ -87,3 +87,48 @@ Gerando o Model Schedule
 Gerando o Model Task
 
 `$ rails g model Task description:string schedule:references`
+
+Migre as Tabelas
+
+`$ rails db:migrate`
+
+### RELACIONE OS MODELS
+
+```
+# app/model/Programmer.rb
+class Programmer < ApplicationRecord
+  has_many :projects
+  has_many :clients, through: :projects
+end
+
+# app/model/client.rb
+class Client < ApplicationRecord
+  has_many :projects
+  has_many :programmers, through: :projects
+end
+
+# app/model/project.rb
+class Project < ApplicationRecord
+  belongs_to :programmer
+  belongs_to :client
+end
+```
+
+### ACESSE O CONSOLE
+
+```
+$ rails console
+irb(main):001:0> ENV["TZ"] = "America/Recife"
+irb(main):001:0> initial = Date.parse("2 Apr 2017")
+irb(main):001:0> final = Date.parse("2 Jul 2017")
+irb(main):001:0> schedule = Schedule.create(initial_date: initial, final_date: final, project: Project.find_by(id: 1))
+```
+
+### CONTINUANDO O CONSOLE
+
+```
+irb(main):001:0> task1 = Task.create(description: 'Levantamento de Requisitos', schedule: schedule)
+irb(main):001:0> task2 = Task.create(description: 'Definindo a Arquitetura', schedule: schedule)
+irb(main):001:0> task3 = Task.create(description: 'Modelagem do Banco de Dados', schedule: schedule)
+```
+
