@@ -51,13 +51,13 @@ Relacione os Models
 
 ```
 # app/models/programmer.rb
-class Programmer < ActiveRecord::Base
+class Programmer < AplicationRecord
   has_many :projects
   has_many :clients, through: :projects
 end
 
 # app/model/client.rb
-class Client < ActiveRecord::Base
+class Client < Aplication
   has_many :projects
   has_many :programmers, through: :projects
 end
@@ -72,8 +72,18 @@ end
 Acesse o console:
 
 ```
-rails console
-programmer = Programmer.create(name: 'Juquinha')
-client = Client.create(name: 'Armazém Paraíba')
-programmer.projects.create(client: client, description: 'Chega Já - Sistema de entregas')
+$ rails console
+$ programmer = Programmer.create(name: 'Juquinha')
+$ client = Client.create(name: 'Armazém Paraíba')
+$ programmer.projects.create(client: client, description: 'Chega Já - Sistema de entregas')
 ```
+
+### GERE OS DEMAIS MODELS
+
+Gerando o Model Schedule
+
+`$ rails g model Schedule initial_date:date final_date:date project:references`
+
+Gerando o Model Task
+
+`$ rails g model Task description:string schedule:references`
