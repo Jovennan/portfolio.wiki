@@ -132,3 +132,42 @@ irb(main):001:0> task2 = Task.create(description: 'Definindo a Arquitetura', sch
 irb(main):001:0> task3 = Task.create(description: 'Modelagem do Banco de Dados', schedule: schedule)
 ```
 
+### AINDA NO CONSOLE
+
+```
+irb(main):001:0> task1.schedule
+irb(main):001:0> task1.schedule.project
+irb(main):001:0> task1.schedule.project.client.name
+irb(main):001:0> task1.schedule.project.programmer.name
+```
+Mude para o console do Banco de Dados
+
+`$ rails db`
+
+```
+postgres=# SELECT * FROM projects;               
+postgres=# SELECT * FROM tasks;
+postgres=# SELECT * FROM schedules;
+postgres=# SELECT * FROM programmers;             
+postgres=# SELECT * FROM clients;	                
+postgres=# SELECT Tasks.id, Schedules.initial_date, Tasks.description FROM Tasks INNER JOIN Schedules ON Tasks.schedule_id=Schedules.id;
+```
+
+### VERSIONANDO NOSSO APP
+Acesso a pasta do APP
+
+```
+$ git init
+$ git add -A
+$ git commit -m "Camada Model concluida"
+```
+
+### NO NAVEGADOR
+* Acesse sua conta do github
+
+### No terminal
+
+```
+$ git remote add origin git@github.com:seuUsuario/jornal.git
+$ git push -u origin master
+```
