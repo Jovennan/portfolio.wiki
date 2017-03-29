@@ -105,7 +105,7 @@ end
 
 # app/model/schedule.rb
 class Schedule < ApplicationRecord
-  belongs_to :projects
+  belongs_to :project
   has_many :task
 end
 
