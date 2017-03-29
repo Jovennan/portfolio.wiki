@@ -168,6 +168,6 @@ $ git commit -m "Camada Model concluida"
 ### No terminal
 
 ```
-$ git remote add origin git@github.com:seuUsuario/jornal.git
+$ git remote add origin git@github.com:seuUsuario/portifolio.git
 $ git push -u origin master
 ```
