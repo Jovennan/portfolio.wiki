@@ -57,13 +57,13 @@ class Programmer < AplicationRecord
 end
 
 # app/model/client.rb
-class Client < Aplication
+class Client < ApplicationRecord
   has_many :projects
   has_many :programmers, through: :projects
 end
 
 # app/model/project.rb
-class Project < ActiveRecord::Base
+class Project < ApplicationRecord
   belongs_to :programmer
   belongs_to :client
 end
