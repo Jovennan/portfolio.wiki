@@ -123,7 +123,26 @@ NOSSA VIEW PARA A LISTA DE PROGRAMADORES
       <th colspan="3"></th>
     </tr>
  </thead>
+
+<tbody>
+    <% @ptogrammers.each do |programmer| %>
+      <tr>
+        <td><%= programmer.id %></td>
+        <td><%= programmer.name %></td>
+        <td><%= link_to 'Mostrar', programmer_path(programmer),
+        class: 'btn btn-primary' %></td>
+        <td><%= link_to 'Editar', edit_programmer_path(programmer),
+        class: 'btn btn-warning' %></td>
+        <td><%= link_to 'Excluir', programmer_path(programmer),
+        class: 'btn btn-danger', method: :delete, data: { conform: 'Voc~E conformaa exclusão?'} %></td>
+      </tr>
+    <% end %>
+  </tbody>
 </table>
+
+<br>
+
+<%= link_to 'Novo Programador', new_programmer_path, class: 'btn btn-primary'%>
 ```
 
 CRIE UM PARTIAL PARA O FORM DE PROGRAMADORES
