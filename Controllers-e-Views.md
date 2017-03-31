@@ -1,27 +1,63 @@
-Aula 5 - Controllers e Views
+## Controllers e Views
 
+### NOSSO 1º CONTROLLER
 
-Nosso 1º Controller
-
-Abra o terminal, na pasta do projeto portfolio
+* Abra o terminal, na pasta do projeto portfolio
 
 $ cd /caminho/do/projeto/portfolio
-Gere um Controller para o Model Programmer
+
+* Gere um Controller para o Model Programmer
 
 $ rails generate controller Programmers index show new edit
-Edite o arquivo app/controllers/programmers_controller.rb
 
-Edite as actions geradas
+EDITE O ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
 
+*Edite as actions geradas
 
-Ainda no arquivo app/controllers/programmers_controller.rb
+```
+ before_action :set_programmer, only: [:show, :edit, :update, :destroy]
 
-Adicione a action create
+  def index
+    @programmers = Programmer.all
+  end
 
+  def show
+    @programmer = Programmer.find(params[:id])
+  end
 
-Ainda no arquivo app/controllers/programmers_controller.rb
+  def new
+    @programmer = Programmer.new
+  end
 
-Adicione a action update
+  def edit
+    @programmer = Programmer.find(params[:id])
+  end
+```
+
+AINDA NO ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
+
+*Adicione a action create
+
+```
+def create
+    @programmer = Programmer.new(programmer_params)
+    respond_to do |format|
+      if @programmer.save
+        format.html { redirect_to @programmer,
+          notice: 'Programador cadastrado com sucesso.' }
+        format.json { render :show, status: :created,
+          location: @programmer }
+      else
+        format.html { render :new }
+        format.json { render json: @programmer.errors,
+          status: :unprocessable_entity }
+      end    
+  end
+```
+
+AINDA NO ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
+
+* Adicione a action update
 
 
 Ainda no arquivo app/controllers/programmers_controller.rb
