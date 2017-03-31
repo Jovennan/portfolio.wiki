@@ -61,55 +61,117 @@ AINDA NO ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
 
 * Adicione a action update
 
+```
+def update
+    respond_to do |format|
+      if @programmer.update(programmer_params)
+        format.html { redirect_to @programmer.
+          notice: 'Programador atualizado com sucesso.' }
+        format.json { render :show, status: :ok, 
+          location: @programmer }
+      else
+        format.html { render :edit }
+        format.json { render json: @programmer.errors,
+          status: :unprocessable_entity }
+      end
+  end
+```
 
-Ainda no arquivo app/controllers/programmers_controller.rb
+AINDA NO ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
 
-Adicione a action destroy
+* Adicione a action destroy
 
+```
+def destroy
+    @programmer.destroy
+    respond_to do |format|
+      format.html { redirect_to programmers_url,
+        notice: 'Programador removido com sucesso.' }
+      format.json { head :no_content}
+  end
+```
 
-Ainda no arquivo app/controllers/programmers_controller.rb
+AINDA NO ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
 
-Adicione as actions privadas set_programmer e programmer_params
+* Adicione as actions privadas set_programmer e programmer_params
 
+```
+private
+  def set_programmer
+    @programmer = Programmer.find(params[:id])
+  end
 
-Nossa View para a lista de Programadores
+  def programmer_params
+    params.require(:programmer).permit(:name)
+  end
+```
 
-Edite o arquivo app/views/programmers/index.html.erb
+NOSSA VIEW PARA A LISTA DE PROGRAMADORES
 
+* Edite o arquivo app/views/programmers/index.html.erb
 
+```
+<p id="notice"><%= notice %></p>
 
+<h1>Programadores</h1>
 
-Crie um partial para o form de Programadores
+<table class="table table table-hover">
+ <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th colspan="3"></th>
+    </tr>
+ </thead>
+</table>
+```
 
-no diretório app/views/programmers/
+CRIE UM PARTIAL PARA O FORM DE PROGRAMADORES
 
-crie o arquivo _form.html.erb
+* No diretório app/views/programmers/
 
+* crie o arquivo _form.html.erb
 
+```
 
-Nossa View para cadastrar um Programador
+```
 
-Edite o arquivo app/views/programmers/new.html.erb
+NOSSA VIEW PARA CADASTRAR UM PROGRAMADOR
 
+* Edite o arquivo app/views/programmers/new.html.erb
 
-Nossa View para editar um Programador
+```
 
-Edite o arquivo app/views/programmers/edit.html.erb
+```
 
+NOSSA VIEW PARA EDITAR UM PROGRAMADOR
 
-Nossa View para exibir um Programador
+* Edite o arquivo app/views/programmers/edit.html.erb
 
-Edite o arquivo app/views/programmers/show.html.erb
+```
 
+```
 
-Editando o Tamplate do Layout
+NOSSA VIEW PARA EXIBIR UM PROGRAMADOR
 
-Edite o arquivo app/views/layout/application.html.erb
+* Edite o arquivo app/views/programmers/show.html.erb
 
+```
 
-atualizando nossas Rotas
+```
 
-Edite o arquivo config/routes.rb
+EDITANDO O TAMPLATE DO LAYOUT
 
+* Edite o arquivo app/views/layout/application.html.erb
 
-Por hoje é isso...
+```
+
+```
+
+ATUALIZANDO NOSSAS ROTAS
+
+* Edite o arquivo config/routes.rb
+
+```
+resources: programmers
+```
