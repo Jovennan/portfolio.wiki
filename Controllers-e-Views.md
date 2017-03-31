@@ -53,7 +53,8 @@ def create
         format.html { render :new }
         format.json { render json: @programmer.errors,
           status: :unprocessable_entity }
-      end    
+      end
+    end
   end
 ```
 
@@ -74,6 +75,7 @@ def update
         format.json { render json: @programmer.errors,
           status: :unprocessable_entity }
       end
+   end
   end
 ```
 
@@ -89,6 +91,7 @@ def destroy
         notice: 'Programador removido com sucesso.' }
       format.json { head :no_content}
   end
+end
 ```
 
 AINDA NO ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
@@ -125,7 +128,7 @@ NOSSA VIEW PARA A LISTA DE PROGRAMADORES
  </thead>
 
 <tbody>
-    <% @ptogrammers.each do |programmer| %>
+    <% @programmers.each do |programmer| %>
       <tr>
         <td><%= programmer.id %></td>
         <td><%= programmer.name %></td>
