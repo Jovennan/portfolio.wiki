@@ -1,14 +1,16 @@
-## Controllers e Views
-
 ### NOSSO 1º CONTROLLER
 
 * Abra o terminal, na pasta do projeto portfolio
 
+```
 $ cd /caminho/do/projeto/portfolio
+```
 
 * Gere um Controller para o Model Programmer
 
+```
 $ rails generate controller Programmers index show new edit
+```
 
 EDITE O ARQUIVO APP/CONTROLLERS/PROGRAMMERS_CONTROLLER.RB
 
