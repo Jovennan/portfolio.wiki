@@ -158,7 +158,7 @@ CRIE UM PARTIAL PARA O FORM DE PROGRAMADORES
 <div class="row">
   <div class="col-md-6 col-md-offset-3 col-xs-12">
     <%= form_for(programmer) do |f| %>
-      <% if programmer.erros.any? %>
+      <% if programmer.errors.any? %>
         <div id="error_explanation">
           <h2><%= pluralize(programmer.errors.count, "error") %>
             prohibited this programmer from being saved:
