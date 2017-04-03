@@ -155,7 +155,7 @@ CRIE UM PARTIAL PARA O FORM DE PROGRAMADORES
 * crie o arquivo _form.html.erb
 
 ```
-<div class=row">
+<div class="row">
   <div class="col-md-6 col-md-offset-3 col-xs-12">
     <%= form_for(programmer) do |f| %>
       <% if programmer.erros.any? %>
