@@ -169,6 +169,7 @@ CRIE UM PARTIAL PARA O FORM DE PROGRAMADORES
            <% end %>
            </ul>
          </div>
+       <% end %>
       <div class="form-group">
         <%= f.label :name %>
         <%= f.text_field :name, class: 'form-control' %>
